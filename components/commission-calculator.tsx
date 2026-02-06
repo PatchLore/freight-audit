@@ -6,11 +6,14 @@ import { Calculator, Info } from 'lucide-react';
 export function CommissionCalculator() {
   const [shipments, setShipments] = useState(100);
   const [lateRate, setLateRate] = useState(12);
-  const avgCost = 15; // £15 average shipping cost
 
-  const lateDeliveries = Math.round(shipments * (lateRate / 100));
-  const totalRefunds = lateDeliveries * avgCost;
-  const customerSavings = totalRefunds * 0.8;
+  // Estimate based on: monthlyShipments × 0.12 late rate × £12 avg refund × 0.8 customer share
+  const effectiveLateRate = lateRate / 100;
+  const avgRefund = 12;
+  const customerShare = 0.8;
+
+  const customerSavings =
+    Math.round(shipments * effectiveLateRate * avgRefund * customerShare) || 0;
   const customerSavingsYear = customerSavings * 12;
   const customerSavingsThreeYear = customerSavings * 36;
 

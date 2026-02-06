@@ -23,8 +23,12 @@ export default function Dashboard() {
             we recover for you.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button className="btn-primary">Get Free Refund Estimate</button>
-            <button className="btn-secondary">See Our Process</button>
+            <a href="#estimate" className="btn-primary">
+              Get Free Refund Estimate
+            </a>
+            <a href="#process" className="btn-secondary">
+              See Our Process
+            </a>
           </div>
         </div>
 
@@ -105,7 +109,7 @@ export default function Dashboard() {
         </section>
 
         {/* How it works */}
-        <section aria-labelledby="how-it-works-title" className="mb-10 bg-white">
+        <section id="process" aria-labelledby="how-it-works-title" className="mb-10 bg-white">
           <h2
             id="how-it-works-title"
             className="text-lg font-semibold tracking-tight text-gray-900 sm:text-xl"
@@ -195,7 +199,9 @@ export default function Dashboard() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Sidebar */}
           <div className="space-y-6 lg:col-span-4">
-            <TrackingForm />
+            <section id="estimate">
+              <TrackingForm />
+            </section>
             <BatchUpload />
             <CommissionCalculator />
           </div>

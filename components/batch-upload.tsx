@@ -1,13 +1,14 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { Upload, FileText, Download, Loader2, CheckCircle2 } from 'lucide-react';
+import { Upload, FileText, Download, Loader2, CheckCircle2, Search } from 'lucide-react';
 
 export function BatchUpload() {
   const [file, setFile] = useState<File | null>(null);
   const [carrier, setCarrier] = useState('ups');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
+  const [showModal, setShowModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -23,23 +24,11 @@ export function BatchUpload() {
     if (!file) return;
 
     setLoading(true);
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('carrier', carrier);
-
-    try {
-      const res = await fetch('/api/batch', {
-        method: 'POST',
-        headers: { 'x-api-key': 'dev_key_mvp_2024' },
-        body: formData,
-      });
-      const data = await res.json();
-      setResult(data.results);
-    } catch (error) {
-      console.error('Upload failed:', error);
-    } finally {
+    // No backend yet — just show informational modal
+    setTimeout(() => {
       setLoading(false);
-    }
+      setShowModal(true);
+    }, 600);
   };
 
   const downloadTemplate = () => {
@@ -58,20 +47,13 @@ export function BatchUpload() {
         <div className="rounded-lg bg-indigo-50 p-2">
           <Upload className="h-5 w-5 text-indigo-600" />
         </div>
-        <h2 className="text-lg font-semibold text-gray-900">Batch Upload</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Send Us Your Shipment Data</h2>
       </div>
 
       <div className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-3">
         <p className="mb-2 text-sm text-gray-600">
           Share a CSV export of shipments (one tracking number per line) for our team to review.
         </p>
-        <button
-          onClick={downloadTemplate}
-          className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
-        >
-          <Download className="h-4 w-4" />
-          Download template
-        </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -112,6 +94,15 @@ export function BatchUpload() {
           />
         </div>
 
+        <button
+          type="button"
+          onClick={downloadTemplate}
+          className="flex w-full items-center justify-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+        >
+          <Download className="h-4 w-4" />
+          Download CSV template
+        </button>
+
         <button type="submit" disabled={loading || !file} className="btn-primary w-full">
           {loading ? (
             <>
@@ -126,52 +117,67 @@ export function BatchUpload() {
 
       {/* 3-step visual process */}
       <div className="mt-5 rounded-xl bg-gray-50 p-4 text-xs text-gray-700">
-        <p className="mb-2 font-medium text-gray-900">What happens next</p>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="mb-2 font-medium text-gray-900">How it works</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-[11px] font-semibold text-white">
               1
             </span>
-            <span>Upload CSV</span>
+            <span className="flex items-center gap-1">
+              <Upload className="h-3.5 w-3.5 text-blue-600" />
+              <span>Upload CSV</span>
+            </span>
           </div>
-          <span className="hidden text-gray-400 sm:inline">
-            →
-          </span>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-semibold text-white">
               2
             </span>
-            <span>We review within 24–48 hours</span>
+            <span className="flex items-center gap-1">
+              <Search className="h-3.5 w-3.5 text-indigo-600" />
+              <span>We review within 24–48 hours</span>
+            </span>
           </div>
-          <span className="hidden text-gray-400 sm:inline">
-            →
-          </span>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-semibold text-white">
               3
             </span>
-            <span>You get a refund report</span>
+            <span className="flex items-center gap-1">
+              <FileText className="h-3.5 w-3.5 text-emerald-600" />
+              <span>You receive eligible claims report</span>
+            </span>
           </div>
         </div>
         <p className="mt-3 text-[11px] text-gray-500">
-          Our team manually reviews every file. No automated filing happens without your approval.
+          Our team manually reviews every shipment. We never file claims without your approval.
         </p>
       </div>
 
-      {result && (
-        <div className="mt-4 rounded-xl border border-green-200 bg-green-50 p-4 animate-in">
-          <div className="mb-2 flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-green-600" />
-            <p className="font-semibold text-green-900">Batch Complete</p>
-          </div>
-          <div className="space-y-1 text-sm text-green-800">
-            <p>
-              Processed: {result.processed} / {result.total}
+      {/* Placeholder result modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div className="mb-3 flex items-center gap-2">
+              <div className="rounded-full bg-green-100 p-2">
+                <CheckCircle2 className="h-5 w-5 text-green-600" />
+              </div>
+              <h3 className="text-sm font-semibold text-gray-900">Review Request Received</h3>
+            </div>
+            <p className="text-sm text-gray-700">
+              Thanks! In the live version, this would securely upload your CSV for our team to
+              review.
             </p>
-            <p>Late deliveries: {result.late}</p>
-            <p className="font-bold">
-              Total refunds: £{result.totalRefund.toFixed(2)}
+            <p className="mt-2 text-sm text-gray-700">
+              For now, email your file to{' '}
+              <span className="font-medium">reviews@freightaudit.example</span> and we&apos;ll
+              process it within 24 hours.
             </p>
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="btn-secondary mt-4 w-full"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}
