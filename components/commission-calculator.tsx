@@ -10,8 +10,9 @@ export function CommissionCalculator() {
 
   const lateDeliveries = Math.round(shipments * (lateRate / 100));
   const totalRefunds = lateDeliveries * avgCost;
-  const yourCommission = totalRefunds * 0.2;
   const customerSavings = totalRefunds * 0.8;
+  const customerSavingsYear = customerSavings * 12;
+  const customerSavingsThreeYear = customerSavings * 36;
 
   return (
     <div className="card border-blue-200/60 bg-gradient-to-br from-blue-50/80 via-indigo-50/50 to-blue-50/80 p-6">
@@ -23,21 +24,28 @@ export function CommissionCalculator() {
       </div>
 
       <div className="space-y-5">
-        {/* Shipments Slider */}
+        {/* Shipment volume presets */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-sm font-medium text-gray-700">Monthly Shipments</label>
+            <label className="text-sm font-medium text-gray-700">Monthly shipments</label>
             <span className="text-sm font-bold text-blue-700">{shipments}</span>
           </div>
-          <input
-            type="range"
-            min="10"
-            max="1000"
-            step="10"
-            value={shipments}
-            onChange={(e) => setShipments(parseInt(e.target.value, 10))}
-            className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-200 accent-blue-600"
-          />
+          <div className="flex flex-wrap gap-2">
+            {[50, 100, 250, 500, 1000].map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setShipments(value)}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  shipments === value
+                    ? 'bg-blue-600 text-white'
+                    : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                {value.toLocaleString()}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Late Rate Slider */}
@@ -56,27 +64,34 @@ export function CommissionCalculator() {
           />
           <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
             <Info className="h-3 w-3" />
-            Industry average: 8-15%
+            Based on an assumed 12% late delivery rate. Actual rates vary by carrier and season.
           </p>
         </div>
       </div>
 
       {/* Results */}
-      <div className="mt-6 grid grid-cols-2 gap-4">
-        <div className="rounded-xl border border-gray-200/60 bg-white/80 p-4 text-center shadow-sm backdrop-blur">
-          <p className="mb-1 text-xs text-gray-600">Customer Saves</p>
-          <p className="text-xl font-bold text-green-600">
+      <div className="mt-6 space-y-3 rounded-xl border border-gray-200/60 bg-white/80 p-4 text-sm shadow-sm backdrop-blur">
+        <div className="flex items-center justify-between">
+          <p className="text-gray-600">Customer saves per month</p>
+          <p className="font-semibold text-green-600">
             £{customerSavings.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-gray-500">{lateDeliveries} refunds</p>
         </div>
-
-        <div className="rounded-xl border border-blue-200/60 bg-white/80 p-4 text-center shadow-sm backdrop-blur">
-          <p className="mb-1 text-xs text-gray-600">You Earn (20%)</p>
-          <p className="text-xl font-bold text-blue-600">
-            £{yourCommission.toLocaleString()}
+        <div className="flex items-center justify-between">
+          <p className="text-gray-600">Customer saves per year</p>
+          <p className="font-semibold text-green-600">
+            £{customerSavingsYear.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-gray-500">per month</p>
+        </div>
+        <div className="flex items-center justify-between">
+          <p className="text-gray-600">3-year value</p>
+          <p className="font-semibold text-green-600">
+            £{customerSavingsThreeYear.toLocaleString()}
+          </p>
+        </div>
+        <div className="mt-2 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-800">
+          <span className="font-semibold">Your money back:</span>{' '}
+          <span>£{customerSavings.toLocaleString()}/month</span>
         </div>
       </div>
     </div>

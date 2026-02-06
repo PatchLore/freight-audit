@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { Truck, LayoutDashboard, FileText, Settings, Bell } from 'lucide-react';
 
 export function Navigation() {
+  const [showStickyCta, setShowStickyCta] = useState(false);
   const pathname = usePathname();
 
   const links = [
@@ -12,6 +14,14 @@ export function Navigation() {
     { href: '/claims', label: 'Claims', icon: FileText },
     { href: '/settings', label: 'Settings', icon: Settings },
   ];
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowStickyCta(window.scrollY > 300);
+    };
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/80 backdrop-blur-xl">
@@ -50,10 +60,19 @@ export function Navigation() {
 
           {/* Right Side */}
           <div className="flex items-center gap-3">
+            {showStickyCta && (
+              <button className="hidden rounded-full bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 sm:inline-flex">
+                Get Free Estimate
+              </button>
+            )}
             <button className="relative rounded-lg p-2 text-gray-500 transition-all hover:bg-gray-100 hover:text-gray-700">
               <Bell className="h-5 w-5" />
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
             </button>
+            <div className="hidden flex-col text-right text-[11px] text-gray-500 md:flex">
+              <span>Client Login</span>
+              <span className="text-[10px] text-gray-400">Dashboard · Claims · Settings</span>
+            </div>
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-sm font-semibold text-white shadow-md">
               JD
             </div>

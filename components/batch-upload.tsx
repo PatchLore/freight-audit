@@ -119,10 +119,44 @@ export function BatchUpload() {
               Processing...
             </>
           ) : (
-            'Send for Review'
+            'Upload for Free Review'
           )}
         </button>
       </form>
+
+      {/* 3-step visual process */}
+      <div className="mt-5 rounded-xl bg-gray-50 p-4 text-xs text-gray-700">
+        <p className="mb-2 font-medium text-gray-900">What happens next</p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-[11px] font-semibold text-white">
+              1
+            </span>
+            <span>Upload CSV</span>
+          </div>
+          <span className="hidden text-gray-400 sm:inline">
+            →
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-semibold text-white">
+              2
+            </span>
+            <span>We review within 24–48 hours</span>
+          </div>
+          <span className="hidden text-gray-400 sm:inline">
+            →
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-semibold text-white">
+              3
+            </span>
+            <span>You get a refund report</span>
+          </div>
+        </div>
+        <p className="mt-3 text-[11px] text-gray-500">
+          Our team manually reviews every file. No automated filing happens without your approval.
+        </p>
+      </div>
 
       {result && (
         <div className="mt-4 rounded-xl border border-green-200 bg-green-50 p-4 animate-in">
